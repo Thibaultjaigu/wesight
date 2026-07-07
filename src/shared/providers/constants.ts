@@ -36,6 +36,7 @@ export const ProviderName = {
   StepFun: 'stepfun',
   Volcengine: 'volcengine',
   OpenRouter: 'openrouter',
+  Requesty: 'requesty',
   Ollama: 'ollama',
   Custom: 'custom',
   WesightServer: 'wesight-server',
@@ -60,6 +61,12 @@ export const OpenClawProviderId = {
   StepFun: 'stepfun',
   Xiaomi: 'xiaomi',
   OpenRouter: 'openrouter',
+  // Requesty is an OpenAI-compatible router. It is NOT a bundled/official OpenClaw
+  // provider, but WeSight injects the full provider config (baseUrl + api + apiKey +
+  // models) via models.mode:'replace', so OpenClaw treats it as a custom provider and
+  // routes requests to the configured baseUrl — same pattern as deepseek/qwen/stepfun.
+  // Using the literal 'requesty' keeps the id aligned with the provider name.
+  Requesty: 'requesty',
   Copilot: 'github-copilot',
   WesightCopilot: 'wesight-copilot',
   Ollama: 'ollama',
@@ -439,6 +446,24 @@ const PROVIDER_DEFINITIONS = [
       { id: 'anthropic/claude-sonnet-4.5', name: 'Claude Sonnet 4.5', supportsImage: true },
       { id: 'anthropic/claude-opus-4.6', name: 'Claude Opus 4.6', supportsImage: true },
       { id: 'openai/gpt-5.2-codex', name: 'GPT 5.2 Codex', supportsImage: true },
+      { id: 'google/gemini-3-pro-preview', name: 'Gemini 3 Pro', supportsImage: true },
+    ],
+  },
+  {
+    id: ProviderName.Requesty,
+    openClawProviderId: OpenClawProviderId.Requesty,
+    // Requesty is an OpenAI-compatible router (models addressed as provider/model).
+    // OpenAI format only — no separate coding-plan endpoint, so codingPlanSupported=false
+    // and no switchableBaseUrls (there is no distinct Anthropic-format base).
+    defaultBaseUrl: 'https://router.requesty.ai/v1',
+    defaultApiFormat: ApiFormat.OpenAI,
+    codingPlanSupported: false,
+    region: 'global',
+    enPriority: 0,
+    defaultModels: [
+      { id: 'openai/gpt-4o-mini', name: 'GPT-4o mini', supportsImage: true },
+      { id: 'openai/gpt-4o', name: 'GPT-4o', supportsImage: true },
+      { id: 'anthropic/claude-sonnet-4-5', name: 'Claude Sonnet 4.5', supportsImage: true },
       { id: 'google/gemini-3-pro-preview', name: 'Gemini 3 Pro', supportsImage: true },
     ],
   },

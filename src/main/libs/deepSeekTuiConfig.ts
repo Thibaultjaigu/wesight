@@ -134,6 +134,7 @@ const providerDisplayName = (provider: string): string => {
     deepseek: 'DeepSeek',
     openai: 'OpenAI Compatible',
     openrouter: 'OpenRouter',
+    requesty: 'Requesty',
     ollama: 'Ollama',
     vllm: 'vLLM',
     sglang: 'SGLang',
